@@ -41,4 +41,3 @@ This version is very basic and is recommended for new arch users.
 - [`Users`](https://github.com/g5ostXa/archbase/wiki/vanilla%E2%80%90arch.md#users)
 - [`Wheel and sudo`](https://github.com/g5ostXa/archbase/wiki/vanilla%E2%80%90arch.md#wheel-and-sudo)
 - [`Exit installation and reboot`](https://github.com/g5ostXa/archbase/wiki/vanilla%E2%80%90arch.md#exit-installation-and-reboot)
-
