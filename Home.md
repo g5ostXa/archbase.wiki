@@ -4,7 +4,7 @@
 
 # Archbase wiki
 
-### [`Archlinux | LVM | Luks`](https://github.com/g5ostXa/archbase/wiki/arch%E2%80%90lvm%E2%80%90luks.md)
+### [`Archlinux | LVM | LUKS`](https://github.com/g5ostXa/archbase/wiki/arch%E2%80%90lvm%E2%80%90luks.md)
 This is my personal archbase installation and may not be suitable for new arch users.
 
 #### Table of contents
