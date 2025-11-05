@@ -126,7 +126,7 @@ Install main system:
 ## Kernel image generation and grub
 Regenerate the kernel image:
 ```
-# mkinitcpio -p linux
+# mkinitcpio -P linux
 ```
 Install the grub bootloader:
 ```

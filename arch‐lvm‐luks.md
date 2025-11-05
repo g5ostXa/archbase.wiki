@@ -152,11 +152,11 @@ Install main system:
 ## Kernel hooks and grub configuration
 Edit `/etc/mkinitcpio.conf` to add the `"encrypt"` and `"lvm2"` hooks using the following order:
 ```md
-HOOKS=(base udev autodetect modconf block encrypt lvm2 filesystems keyboard fsck)
+HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block encrypt lvm2 filesystems fsck)
 ```
 Now, regenerate the kernel image:
 ```bash
-# mkinitcpio -p linux
+# mkinitcpio -P linux
 ```
 Install the grub bootloader:
 ```bash
