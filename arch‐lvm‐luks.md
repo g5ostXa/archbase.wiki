@@ -17,9 +17,9 @@ Enable network time protocol and set timezone:
 ```
 
 ## Partitions
-> [!NOTE]
-> - This example assumes `nvme0n1` is the disk name.
-> - You can verify this with `lsblk` command.
+> [!CAUTION]
+> - The following sections will **delete** all data on your computer.
+> - This example assumes `nvme0n1` is the disk name, but you can verify yours by typing `lsblk`.
 
 Wipe the disk properly to later use with Luks encryption:
 ```bash
@@ -52,39 +52,70 @@ Expected layout:
 | /mnt            | /dev/nvme0n1p2| Linux LVM (8e00)| Remainder of the device |
     
 ## Formatting
-```fish
+Set up full disk encryption:
+
+```bash
 # cryptsetup luksFormat /dev/nvme0n1p2
-
+```
+Open the newly created encryted disk:
+```bash
 # cryptsetup open /dev/nvme0n1p2 "name of encrypted disk"
-
+```
+Create lvm group:
+```bash
 # pvcreate /dev/mapper/"name of encrypted disk"
-
+```
+Create lvm volume group:
+```bash
 # vgcreate "name of volume group" /dev/mapper/"name of encrypted disk"
-
+```
+Create lvm root (`/`):
+```bash
 # lvcreate -L 150G "name of volume group" -n root
-
+```
+Create lvm swap:
+```bash
 # lvcreate -L 4G "name of volume group" -n swap
-
+```
+Create lvm `/home`:
+```bash
 # lvcreate -l 100%FREE "name of volume group" -n home
-
+```
+Format your boot partition:
+```bash
 # mkfs.fat -F32 /dev/nvme0n1p1
-
+```
+Format both your isolated home and root partitions:
+```bash
 # mkfs.ext4 /dev/"name of volume group"/root
-
 # mkfs.ext4 /dev/"name of volume group"/home
-
+```
+Format swap partition:
+```bash
 # mkswap /dev/"name of volume group"/swap
-
+```
+Mount your root partition on `/mnt`:
+```bash
 # mount /dev/"name of volume group"/root /mnt
-
-# mkdir /mnt/home
-
+```
+Create `/mnt/home/` directory:
+```bash
+# mkdir /mnt/home/
+```
+Moount your `/home` partition on `/mnt/home`:
+```bash
 # mount /dev/"name of volume group"/home /mnt/home
-
+```
+Create `/mnt/boot` directory:
+```bash
 # mkdir /mnt/boot
-
+```
+Mount your boot partition on `/mnt/boot`:
+```bash
 # mount /dev/nvme0n1p1 /mnt/boot
-
+```
+Activate swap:
+```bash
 # swapon /dev/"name of volume group"/swap
 ```
 
