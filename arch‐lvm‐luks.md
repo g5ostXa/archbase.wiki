@@ -16,6 +16,8 @@ Enable network time protocol and set timezone:
 # timedatectl set-ntp true && timedatectl set-timezone America/Toronto
 ```
 
+<br>
+
 ## Partitions
 > [!CAUTION]
 > - The following sections will **delete** all data on your computer.
@@ -50,7 +52,9 @@ Expected layout:
 |:-------------|:--------:|:---------------|:---------------|
 | /mnt/boot        | /dev/nvme0n1p1| EFI (ef00)     | 1G           |           
 | /mnt            | /dev/nvme0n1p2| Linux LVM (8e00)| Remainder of the device |
-    
+
+<br>
+
 ## Formatting
 Set up full disk encryption:
 
@@ -119,13 +123,13 @@ Activate swap:
 # swapon /dev/"name of volume group"/swap
 ```
 
-## Base Installation
+<br>
+
+## Base Isntallation
 Install the system base:
 ```bash
 # pacstrap -K /mnt base linux linux-firmware vim intel-ucode lvm2
 ```
-
-## Fstab and Enter installation
 Generate the fstab config file:
 ```bash
 # genfstab -U /mnt >> /mnt/etc/fstab
@@ -134,6 +138,8 @@ Enter Installation:
 ```bash
 # arch-chroot /mnt
 ```
+
+<br>
 
 ## Locales
 Configure time zone:
@@ -157,6 +163,8 @@ Append to locale.conf:
 # echo "LANG=en_US.UTF-8" >> /etc/locale.conf
 ```
 
+<br>
+
 ## Hosts and hostname
 Set the machine name:
 ```bash
@@ -170,6 +178,8 @@ To configure localhosts, edit `/etc/hosts` and use the following example:
 | ::1      |  localhost    |
 | 127.0.1.1|  "hostname".localdomain  "hostname"
 
+<br>
+
 ## Root password and system install
 To set root password:
 ```ruby
@@ -179,6 +189,8 @@ Install main system:
 ```bash
 # pacman -S --needed --noconfirm grub efibootmgr networkmanager network-manager-applet wireless_tools wpa_supplicant dialog os-prober mtools dosfstools base-devel linux-headers git reflector xdg-utils xdg-user-dirs vim openssh 
 ```
+
+<br>
 
 ## Kernel hooks and grub configuration
 Edit `/etc/mkinitcpio.conf` to add the `"encrypt"` and `"lvm2"` hooks using the following order:
@@ -205,6 +217,8 @@ Finally, generate the new grub configuration:
 # grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
+<br>
+
 ## Systemd services
 To create user with systemd-homed:
 ```bash
@@ -224,6 +238,8 @@ Then, enable reflector with the following command:
 # systemctl enable reflector.timer
 ```
 
+<br>
+
 ## Users
 Creating a regular user with `UID=1000` right now is recommended:
 ```bash
@@ -238,6 +254,8 @@ Create main user with systemd-homed `UID=60186` (this step needs to be done afte
 # homectl create USERNAME --disk-size=BYTES --storage=luks --umask=0077 --member-of=audio,avahi,dbus,git,groups,input,libvirt,lp,optical,power,users,uucp,uuidd,video,wheel
 ```
 
+<br>
+
 ## Wheel and sudo
 Access the sudoers file using vim:
 ```bash
@@ -248,7 +266,9 @@ Access the sudoers file using vim:
 ```vim
 %wheel ALL=(ALL:ALL) ALL
 ```
- 
+
+<br> 
+
 ## Exit installation and reboot
 ```bash
 # exit
